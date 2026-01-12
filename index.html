@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Basics – Teller</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2.5rem 3rem;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      text-align: center;
+      min-width: 280px;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    .count {
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 0 0 1.5rem;
+      color: #2563eb;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .increment {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .reset {
+      background: #e2e8f0;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Vibe Basics – Teller</h1>
+    <p class="count" id="count">0</p>
+    <div class="actions">
+      <button class="increment" id="increment">+1</button>
+      <button class="reset" id="reset">Reset</button>
+    </div>
+  </main>
+
+  <script>
+    const countElement = document.getElementById("count");
+    const incrementButton = document.getElementById("increment");
+    const resetButton = document.getElementById("reset");
+    const storageKey = "vibe-basics-counter";
+
+    const loadCount = () => {
+      const storedValue = window.localStorage.getItem(storageKey);
+      const parsed = Number.parseInt(storedValue, 10);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    };
+
+    const saveCount = (value) => {
+      window.localStorage.setItem(storageKey, String(value));
+    };
+
+    const updateCount = (value) => {
+      countElement.textContent = value;
+    };
+
+    let count = loadCount();
+    updateCount(count);
+
+    incrementButton.addEventListener("click", () => {
+      count += 1;
+      updateCount(count);
+      saveCount(count);
+    });
+
+    resetButton.addEventListener("click", () => {
+      count = 0;
+      updateCount(count);
+      saveCount(count);
+    });
+  </script>
+</body>
+</html>
